@@ -116,3 +116,24 @@ export GPG_TTY=$(tty)
 - Restart the server: lsp-workspace-restart. See what it is doing: lsp-describe-session.
 - Not installed here, so not available: call hierarchy (lsp-treemacs) and debugging
   (dap-mode).
+
+
+* macos take up less ram
+
+How to access the Darwin Console:
+
+1. Log out of your current macOS user account.
+
+2. At the login screen, click on your username or press 'Option + Return' (if you have a list of users) to show the text entry fields.
+
+3. In the Username field, type exactly: >console
+
+4. Leave the Password field completely blank.
+
+5. Press Return/Enter.
+
+Your screen will instantly turn black and display a raw Unix login prompt.
+
+To log in: Enter your standard macOS username and account password.
+To run your LLM: Start your terminal-based LLM engine (e.g., ollama serve or llama-server).
+To return to normal macOS: Type exit or logout in the console, and the standard graphical login screen will restart.
