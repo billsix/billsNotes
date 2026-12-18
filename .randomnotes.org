@@ -78,44 +78,6 @@ change ide1-cd0 debian-2.iso
 Press Ctrl+Alt+1 to switch back to the installation process.
 * gpg tty for git
 export GPG_TTY=$(tty)
-* Emacs LSP (lsp-mode), and what an IDE calls it
-  Run each with M-x unless a key is given. lsp-mode's own prefix, s-l (super-l), is
-  unset in my init.el and does not reach Emacs in a terminal, so use M-x or the xref
-  keys. The xref keys (M-. M-, M-?) go through lsp whenever lsp-mode is on.
-** Navigate
-| IDE                          | Emacs                                                        |
-|------------------------------+--------------------------------------------------------------|
-| Go to definition (F12)       | M-.  or  lsp-find-definition                                 |
-| Back (Alt-Left)              | M-,  (xref-go-back)                                          |
-| Find all references          | M-?  or  lsp-find-references                                 |
-| Go to declaration            | lsp-find-declaration  (C: the prototype in the header)       |
-| Go to type definition        | lsp-find-type-definition                                     |
-| Go to implementation         | lsp-find-implementation  (overrides of a C++ virtual only)   |
-| Peek definition / references | lsp-ui-peek-find-definitions, lsp-ui-peek-find-references    |
-| Switch header/source (C)     | lsp-clangd-find-other-file                                   |
-| Symbols in this file         | helm-imenu  or  lsp-ui-imenu                                 |
-| Symbol anywhere in project   | helm-lsp-workspace-symbol                                    |
-** Edit
-| IDE                          | Emacs                                                        |
-|------------------------------+--------------------------------------------------------------|
-| Rename symbol (F2)           | lsp-rename                                                   |
-| Quick fix / code action      | lsp-execute-code-action                                      |
-| Format document / selection  | lsp-format-buffer, lsp-format-region                         |
-| Organize imports             | lsp-organize-imports                                         |
-| Completion (Ctrl-Space)      | company pops up by itself; force it with company-complete    |
-| Parameter hints              | lsp-signature-activate                                       |
-** Read
-| IDE                          | Emacs                                                        |
-|------------------------------+--------------------------------------------------------------|
-| Hover documentation          | lsp-describe-thing-at-point  or  lsp-ui-doc-glance           |
-| Problems panel               | flycheck-list-errors  (C-c ! l)                              |
-| Next / previous problem      | C-c ! n,  C-c ! p                                            |
-** When it misbehaves
-- "LSP :: Not found for: name" from lsp-goto-implementation on a C function is
-  correct: implementation means overrides, and C has none. Use M-. for the definition.
-- Restart the server: lsp-workspace-restart. See what it is doing: lsp-describe-session.
-- Not installed here, so not available: call hierarchy (lsp-treemacs) and debugging
-  (dap-mode).
 
 
 * macos take up less ram
