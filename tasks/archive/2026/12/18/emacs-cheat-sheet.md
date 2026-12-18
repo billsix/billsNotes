@@ -32,3 +32,11 @@ github.com/billsix/billsEmacsConfigs.
 - In `list-packages`, `U` marks upgrades, not `u`.
 - The IDE rows whose VS Code key neither source listed (go to declaration, type
   definition, implementation, peek, organize imports) have no key on the left.
+
+## Follow-up: folding
+
+- Added "Folding code (hideshow)" to the cheat sheet: the `C-c @` keys (`@` is Shift+2)
+  read from `hs-minor-mode-map` on Emacs 31.1, VS Code's fold keys beside them, the
+  project configs whose `init.el` turns `hs-minor-mode` on (spimulator, hanoi, apue,
+  geometricalgebra, Programming3DComputerGraphics), and `M-x fold-this` for an arbitrary
+  region.

@@ -176,6 +176,34 @@ on. The left column is VS Code's key.
 - Not installed, so not available: call hierarchy (lsp-treemacs) and debugging
   (dap-mode).
 
+## Folding code (hideshow)
+
+Hideshow (`hs-minor-mode`) folds a function or block down to its first line. Every key
+starts `C-c @`; on a US keyboard `@` is Shift+2. The project configs that turn it on for
+every programming mode (`prog-mode-hook` in `init.el`) are spimulator, hanoi (cpp,
+python, rust), apue, geometricalgebra and Programming3DComputerGraphics; elsewhere, turn
+it on with `M-x hs-minor-mode`. The left column is VS Code's key. The keys were read
+from `hs-minor-mode-map` on Emacs 31.1.
+
+| IDE                                    | Emacs                                                                     |
+| -------------------------------------- | ------------------------------------------------------------------------- |
+| Toggle fold, Ctrl+K Ctrl+L             | `C-c @ C-c` (`hs-toggle-hiding`; also `C-c @ C-e`, or Shift+middle-click) |
+| Fold, Ctrl+Shift+\[                    | `C-c @ C-h` (`hs-hide-block`; also `C-c @ C-d`)                           |
+| Unfold, Ctrl+Shift+\]                  | `C-c @ C-s` (`hs-show-block`)                                             |
+| Fold all, Ctrl+K Ctrl+0                | `C-c @ C-t` or `C-c @ C-M-h` (`hs-hide-all`)                              |
+| Unfold all, Ctrl+K Ctrl+J              | `C-c @ C-a` or `C-c @ C-M-s` (`hs-show-all`)                              |
+| Fold the nested blocks, Ctrl+K Ctrl+\[ | `C-c @ C-l` (`hs-hide-level`; a prefix such as `C-u 2` sets the depth)    |
+| Cycle: folded, children folded, open   | `C-c @ TAB` (`hs-cycle`)                                                  |
+| Toggle every fold in the file          | `C-c @ S-TAB` (`hs-toggle-all`)                                           |
+
+A search (`C-s`) opens a folded code block (not a folded comment) when it finds a match
+inside it (`hs-isearch-open` is `code`).
+
+To fold an arbitrary selection instead of a block, mark it and run `M-x fold-this` (the
+`fold-this` package, installed in the configs above and billsEmacsConfigs' c config,
+with no key); `RET` on the `[[…]]` opens it again, and `M-x fold-this-unfold-all` opens
+them all.
+
 ## Building and debugging
 
 - `M-x compile` runs `make` (editable at the prompt) in the current directory; `M-x cd`
