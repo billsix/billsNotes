@@ -40,3 +40,17 @@ github.com/billsix/billsEmacsConfigs.
   project configs whose `init.el` turns `hs-minor-mode` on (spimulator, hanoi, apue,
   geometricalgebra, Programming3DComputerGraphics), and `M-x fold-this` for an arbitrary
   region.
+
+## Follow-up: magit, built-ins and which-key
+
+- Researched other features worth listing (the magit manual and refcard, and
+  articles on overlooked Emacs built-ins) and the maintainer picked them all. Added
+  sections for IDE-like built-ins (occur, imenu, project.el, narrowing, the mark ring),
+  editing tools (rectangles, regex replace, wdired), bookmarks and registers, magit,
+  built-in `vc`, and help. Magit's keys were read from the installed magit 20260613
+  (`magit-status-mode-map` and its transient menus); the rest from Emacs 31.1.
+- `which-key` was installed in every project container config but never turned on.
+  Turning it on became
+  the task `turn-on-which-key-mode` in github.com/billsix/billsEmacsConfigs, followed by
+  the fleet task `turn-on-which-key-mode-in-every-project` in
+  github.com/billsix/runClaudeInContainer.

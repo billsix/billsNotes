@@ -19,6 +19,8 @@ two differ, both are given.
   **region**, cut **kill**, and paste **yank**.
 - `C-g` cancels whatever is half-typed: a key sequence, a prompt, a search.
 - To find out what a key does, `C-h k` then the key. To find a command by name, `C-h a`.
+- Type a prefix such as `C-x` or `C-c @` and pause: which-key lists the keys that can
+  follow (where the config turns `which-key-mode` on; elsewhere, `M-x which-key-mode`).
 - `M-x name` runs any command by its name; helm narrows the list as you type.
 
 ## Files and buffers
@@ -120,9 +122,6 @@ two differ, both are given.
 | --------------------------------------------------------------- | ------------------------------------------------- |
 | Run a command by name (VS Code's command palette, Ctrl+Shift+P) | `M-x`                                             |
 | Record a keyboard macro / stop / replay                         | `C-x (` / `C-x )` / `C-x e` (`e` again to repeat) |
-| What does this key do?                                          | `C-h k`, then the key                             |
-| What does this command do?                                      | `C-h f`                                           |
-| Find commands by a word in their name                           | `C-h a` (`M-x apropos` also searches variables)   |
 | Change the working directory                                    | `M-x cd`                                          |
 
 ## IDE features (lsp-mode)
@@ -203,6 +202,96 @@ To fold an arbitrary selection instead of a block, mark it and run `M-x fold-thi
 `fold-this` package, installed in the configs above and billsEmacsConfigs' c config,
 with no key); `RET` on the `[[…]]` opens it again, and `M-x fold-this-unfold-all` opens
 them all.
+
+## IDE-like built-ins
+
+| IDE                                              | Emacs                                                      |
+| ------------------------------------------------ | ---------------------------------------------------------- |
+| Find all in this file (a list of matching lines) | `M-s o` (`occur`); `RET` on a line jumps there             |
+| Find the symbol under the cursor                 | `M-s .`                                                    |
+| Go to symbol in file, Ctrl+Shift+O               | `M-g i` (`imenu`)                                          |
+| Next / previous compile error, F8                | `M-g n` / `M-g p`, after `M-x compile`                     |
+| Build from the project root                      | `C-x p c` (`project-compile`)                              |
+| Open a project                                   | `C-x p p`                                                  |
+| Terminal in the project root                     | `C-x p s` (shell) or `C-x p e` (eshell)                    |
+| Replace in files, Ctrl+Shift+H                   | `C-x p r` (regex, asks per match like `M-%`)               |
+| Show only this function / show everything again  | `C-x n d` / `C-x n w` (narrowing)                          |
+| Go back to where the cursor was                  | `C-u C-SPC` (in this buffer), `C-x C-SPC` (across buffers) |
+
+## Editing power tools
+
+| What                                                                 | Emacs                                                                                       |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Column selection                                                     | `C-x SPC`, then move                                                                        |
+| Type the same text on every line of a column (like multiple cursors) | select the column, then `C-x r t` and the text                                              |
+| Cut / paste a column                                                 | `C-x r k` / `C-x r y`                                                                       |
+| Replace with a regular expression                                    | `C-M-%`                                                                                     |
+| Highlight every match of a pattern / remove it                       | `M-s h r` / `M-s h u`                                                                       |
+| Join this line onto the previous one                                 | `M-^`                                                                                       |
+| Indent the selection                                                 | `C-M-\`                                                                                     |
+| Repeat the last command                                              | `C-x z`, then `z` again                                                                     |
+| Rename many files by editing their names as text                     | `C-x d` (the file browser, dired), `C-x C-q` to make it editable, edit, `C-c C-c` to rename |
+
+## Bookmarks and registers
+
+| What                                                    | Emacs                                                 |
+| ------------------------------------------------------- | ----------------------------------------------------- |
+| Bookmark this spot (kept across restarts)               | `C-x r m`                                             |
+| Jump to a bookmark / list them                          | `C-x r b` / `C-x r l`                                 |
+| Remember this spot in a register (a letter) / jump back | `C-x r SPC` then a letter / `C-x r j` then the letter |
+| Copy the selection into a register / insert it          | `C-x r s` then a letter / `C-x r i` then the letter   |
+
+## Git: magit
+
+Magit is a menu-driven git front end. Most of it starts from the status buffer, where
+one key opens a menu (shown at the bottom of the screen) and a second key picks the
+action; `C-g` closes a menu. The keys were read from the installed magit (20260613).
+
+| Git                                             | Magit                                                             |
+| ----------------------------------------------- | ----------------------------------------------------------------- |
+| `git status`                                    | `C-x g`                                                           |
+| Every git command, from a menu                  | `?` or `h` in the status buffer; `C-x M-g` anywhere               |
+| Commands for this file                          | `C-c M-g`, then `b` (blame) or `l` (this file's log)              |
+| Show a file's diff                              | `TAB` on it (again to hide)                                       |
+| `git add` a file / a hunk / some lines          | `s` on the file / on the hunk / on a selection inside a hunk      |
+| `git add` every modified file                   | `S`                                                               |
+| Unstage / unstage everything                    | `u` / `U`                                                         |
+| Discard the change at the cursor                | `k`                                                               |
+| `git commit`                                    | `c c`, write the message, `C-c C-c` to commit (`C-c C-k` cancels) |
+| `git commit --amend` / reword / fixup           | `c a` / `c w` / `c f`                                             |
+| `git log` (this branch / all branches)          | `l l` / `l b`                                                     |
+| `git checkout -b` / switch branch               | `b c` / `b b`                                                     |
+| `git rebase -i`                                 | `r i`                                                             |
+| `git stash` / pop                               | `z z` / `z p`                                                     |
+| `git fetch --all` / `git pull`                  | `f a` / `F u`                                                     |
+| `git reset --hard` / `--soft`                   | `X h` / `X s`                                                     |
+| Cherry-pick / merge                             | `A A` / `m m`                                                     |
+| Resolve a conflict side by side                 | `e` on the file (ediff)                                           |
+| See the git commands magit ran and their output | `$`                                                               |
+| Refresh / close the status buffer               | `g` / `q`                                                         |
+
+`P p` pushes, but pushing happens on the host, never from a container.
+
+### Without magit
+
+The built-in version control works on any file, with no package:
+
+| Git                                         | Emacs                 |
+| ------------------------------------------- | --------------------- |
+| `git diff` this file / the whole repository | `C-x v =` / `C-x v D` |
+| `git log` this file                         | `C-x v l`             |
+| `git blame`                                 | `C-x v g`             |
+
+## Help
+
+| What                                  | Emacs                                           |
+| ------------------------------------- | ----------------------------------------------- |
+| What does this key do?                | `C-h k`, then the key                           |
+| What does this command do?            | `C-h f`                                         |
+| Find commands by a word in their name | `C-h a` (`M-x apropos` also searches variables) |
+| What do keys do in this mode?         | `C-h m`                                         |
+| Every key that works right now        | `C-h b`                                         |
+| Describe a function or variable       | `C-h o`                                         |
 
 ## Building and debugging
 
